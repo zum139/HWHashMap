@@ -1,8 +1,8 @@
-//by Нихельман Борис
 package org.testtest;
 
 import java.util.Objects;
 
+//by Нихельман Борис
 public class SimpleHashMap<K, V> {
 
     private final int n = 8;
@@ -43,7 +43,7 @@ public class SimpleHashMap<K, V> {
     }
 
     public V remove(K key) {
-        int bucketIndex = (key == null) ? 0 : Math.abs(key.hashCode() % n);
+        int bucketIndex = key.hashCode() % n;
 
         for (int j = 0; j < m; j++) {
             Node<K, V> current = cell[bucketIndex][j];
